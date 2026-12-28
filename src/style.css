@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#ffd84d, #17153a);
+  --ink: light-dark(#1d1a4b, #f4f0ff);
+  --soft: light-dark(#544a35, #b4add9);
+  --card: light-dark(#fffdf3, #221f52);
+  --card-soft: light-dark(#6a6480, #b4add9);
+  --line: light-dark(#e6dfc6, #3a3678);
+  --frame: light-dark(#ffffff, #d9d4f2);
+  --frame-dark: light-dark(#d9cfa8, #8f88bd);
+  --none: light-dark(#efeadb, #2c2963);
+  --good: light-dark(#2a22c4, #ffd84d);
+  --on-good: light-dark(#fff, #17153a);
+  --hot: light-dark(#c2264b, #ff9db3);
+  --title: 'Unbounded Variable', system-ui, sans-serif;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.5 'Golos Text Variable', system-ui, sans-serif; transition: background-color .6s, color .4s; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 21px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.card { background: var(--card); border-radius: 18px; padding: 22px; }
+.quiet { color: var(--card-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 600px) { body { font-size: 16px; } .card { padding: 16px; border-radius: 14px; } h2 { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
