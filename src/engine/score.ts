@@ -62,4 +62,4 @@ export function windows(a: Activity, scores: (number | null)[], from: number, co
   return best
 }
 
-export const word = (score: number) => (score >= 80 ? 'отлично' : score >= 60 ? 'хорошо' : score >= 40 ? 'терпимо' : score >= 20 ? 'плохо' : 'не стоит')
+export const word = (score: number) => (score >= 80 ? 'чудово' : score >= 60 ? 'добре' : score >= 40 ? 'терпимо' : score >= 20 ? 'погано' : 'не варто')

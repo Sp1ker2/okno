@@ -26,16 +26,16 @@ export async function world(page: Page): Promise<World> {
       case 'air-quality-api.open-meteo.com': return answer({ utc_offset_seconds: 7200, hourly: { time, european_aqi: row(() => 20) } })
       case 'marine-api.open-meteo.com': return answer({ utc_offset_seconds: 7200, hourly: { time, wave_height: time.map(() => null) } })
       case 'geocoding-api.open-meteo.com': return answer({ results: [
-        { name: 'Одесса', admin1: 'Одесская область', country: 'Украина', country_code: 'UA', latitude: 46.48, longitude: 30.73, timezone: 'Europe/Kyiv' },
-        { name: 'Одесса', admin1: 'Техас', country: 'США', country_code: 'US', latitude: 31.85, longitude: -102.37, timezone: 'America/Chicago' }] })
+        { name: 'Одеса', admin1: 'Одеська Область', country: 'Україна', country_code: 'UA', latitude: 46.48, longitude: 30.73, timezone: 'Europe/Kyiv' },
+        { name: 'Одеса', admin1: 'Техас', country: 'США', country_code: 'US', latitude: 31.85, longitude: -102.37, timezone: 'America/Chicago' }] })
       case 'api.met.no': return answer(met)
       case 'services.swpc.noaa.gov': return answer(time.filter((t) => t % 10800 === 0).map((t) => ({ time_tag: new Date(t * 1000).toISOString().slice(0, 19), kp: 2 })))
-      case 'ru.wikipedia.org': return answer({ query: { pages: { 1: { pageid: 1, title: 'Маяк', description: 'маяк у моря', thumbnail: { source: 'https://upload.wikimedia.org/a.png' }, coordinates: [{ dist: 500 }] } } } })
+      case 'uk.wikipedia.org': return answer({ query: { pages: { 1: { pageid: 1, title: 'Маяк', description: 'маяк біля моря', thumbnail: { source: 'https://upload.wikimedia.org/a.png' }, coordinates: [{ dist: 500 }] } } } })
       case 'upload.wikimedia.org': return route.fulfill({ body: picture, contentType: 'image/png' })
-      case 'api.citybik.es': return answer({ networks: [{ name: 'Велик', location: { latitude: 46.48, longitude: 30.73 } }] })
+      case 'api.citybik.es': return answer({ networks: [{ name: 'Ровер', location: { latitude: 46.48, longitude: 30.73 } }] })
       default: return answer([])
     }
   })
   return w
 }
-export const odesa = '/#p=46.48,30.73&n=Одесса&c=UA&a=run'
+export const odesa = '/#p=46.48,30.73&n=Одеса&c=UA&a=run'

@@ -92,7 +92,7 @@ export class Net {
     }
     const usable = saved && age < limits.keep ? saved : undefined
     if (this.off.has(source) || this.resting(source)) {
-      const error = this.off.has(source) ? 'выключен вами' : 'отдыхает после ошибок'
+      const error = this.off.has(source) ? 'вимкнено вами' : 'відпочиває після помилок'
       if (!usable) {
         trace('off', { error })
         throw new Failed(error, false)
@@ -132,7 +132,7 @@ export class Net {
         void this.store.put(url, saved).catch(() => {})
         return saved
       } catch (e) {
-        const problem = e instanceof Failed ? e : new Failed('нет связи')
+        const problem = e instanceof Failed ? e : new Failed('немає зв’язку')
         const h = this.health.get(source) ?? { failures: 0, until: 0 }
         h.failures++
         if (h.failures >= PATIENCE) h.until = this.world.now() + REST
@@ -148,7 +148,7 @@ export class Net {
     const cut = new AbortController()
     let timer: ReturnType<typeof setTimeout> | undefined
     const late = new Promise<never>((_, no) => {
-      timer = setTimeout(() => { cut.abort(); no(new Failed(`не ответил за ${timeout / 1000} с`)) }, timeout)
+      timer = setTimeout(() => { cut.abort(); no(new Failed(`не відповів за ${timeout / 1000} с`)) }, timeout)
     })
     try {
       return await Promise.race([late, (async () => {
@@ -156,11 +156,11 @@ export class Net {
         if (!response.ok) {
           const busy = response.status === 429 || response.status >= 500
           const wait = Math.min(5, Number(response.headers.get('Retry-After')) || 0) * 1000
-          throw new Failed(response.status === 429 ? 'просит подождать' : `ошибка ${response.status}`, busy, wait)
+          throw new Failed(response.status === 429 ? 'просить зачекати' : `помилка ${response.status}`, busy, wait)
         }
         const text = await response.text()
         let data: unknown
-        try { data = JSON.parse(text) } catch { throw new Failed('непонятный ответ') }
+        try { data = JSON.parse(text) } catch { throw new Failed('незрозуміла відповідь') }
         return { at: this.world.now(), data, bytes: text.length }
       })()])
     } finally {

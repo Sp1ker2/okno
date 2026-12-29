@@ -4,7 +4,7 @@ import { Net } from './net'
 import { feels, readModels, readSpare, week } from './sources'
 import type { Place, Snapshot } from './types'
 
-const kyiv: Place = { name: 'Киев', region: '', country: 'Украина', code: 'UA', zone: 'Europe/Kyiv', lat: 50.45, lon: 30.52 }
+const kyiv: Place = { name: 'Київ', region: '', country: 'Україна', code: 'UA', zone: 'Europe/Kyiv', lat: 50.45, lon: 30.52 }
 const now = Date.parse('2026-06-10T09:20:00Z')
 const start = Date.parse('2026-06-09T21:00:00Z') / 1000
 const time = Array.from({ length: 168 }, (_, i) => start + i * 3600)

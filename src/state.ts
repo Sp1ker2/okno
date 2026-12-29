@@ -29,13 +29,13 @@ function fromAddress(): { place: Place | null; wanted: string | null } {
   const good = lat !== undefined && lon !== undefined && q.get('p') && Math.abs(lat) <= 90 && Math.abs(lon) <= 180
   const wanted = q.get('a')
   return {
-    place: good ? { lat, lon, name: (q.get('n') ?? 'Точка на карте').slice(0, 60), region: '', country: '', code: q.get('c')?.slice(0, 2) || undefined } : null,
+    place: good ? { lat, lon, name: (q.get('n') ?? 'Точка на мапі').slice(0, 60), region: '', country: '', code: q.get('c')?.slice(0, 2) || undefined } : null,
     wanted: activities.some((a) => a.id === wanted) ? wanted : null,
   }
 }
 
 const first = fromAddress()
-export const place = shallowRef<Place | null>(first.place ?? recall<Place | null>('place', null))
+export const place = shallowRef<Place | null>(first.place ?? recall<Place | null>('here', null))
 export const wanted = ref(first.wanted ?? recall('wanted', 'run'))
 export const current = computed(() => activity(wanted.value))
 export const snapshot = shallowRef<Snapshot | null>(null)
@@ -83,7 +83,7 @@ export function go(p: Place) {
   traces.clear()
   quick.value = 0
   asked = performance.now()
-  remember('place', p)
+  remember('here', p)
   history.replaceState(null, '', link())
   ask({ do: 'look', place: p, wanted: wanted.value })
 }
@@ -123,7 +123,7 @@ export async function begin() {
   if (place.value) return go(place.value)
   const city = Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').at(-1)?.replaceAll('_', ' ')
   const found = city && city !== 'UTC' ? await findPlaces(city) : null
-  if (!place.value) go(found?.[0] ?? { name: 'Киев', region: '', country: 'Украина', code: 'UA', zone: 'Europe/Kyiv', lat: 50.45, lon: 30.52 })
+  if (!place.value) go(found?.[0] ?? { name: 'Київ', region: '', country: 'Україна', code: 'UA', zone: 'Europe/Kyiv', lat: 50.45, lon: 30.52 })
 }
 addEventListener('hashchange', () => {
   const { place: p, wanted: w } = fromAddress()

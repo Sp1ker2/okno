@@ -27,7 +27,7 @@ const trust = computed(() => {
   const s = snapshot.value
   if (!s) return ''
   const t = s.trust[hour.value] ?? 0
-  return t > 0.72 ? 'Прогнозам можно верить' : t > 0.5 ? 'Прогнозы немного расходятся' : 'Прогнозы спорят, проверьте ближе к делу'
+  return t > 0.72 ? 'Прогнозам можна вірити' : t > 0.5 ? 'Прогнози трохи розходяться' : 'Прогнози сперечаються, перевірте ближче до справи'
 })
 const holiday = computed(() => snapshot.value?.notes.find((n) => n.kind === 'holiday' && n.day === Math.floor(hour.value / 24)))
 const notes = computed(() => snapshot.value?.notes.filter((n) => n.kind !== 'holiday') ?? [])
@@ -40,7 +40,7 @@ const passes = computed(() => {
 
 const copied = ref(false)
 async function share() {
-  const data = { title: 'Окно', text: main.value ? `Лучшее время для ${current.value.goal}: ${when(main.value.from)}, ${span(snapshot.value!.hours, main.value.from, main.value.to)}` : '', url: link() }
+  const data = { title: 'Вікно', text: main.value ? `Найкращий час для ${current.value.goal}: ${when(main.value.from)}, ${span(snapshot.value!.hours, main.value.from, main.value.to)}` : '', url: link() }
   if (navigator.share && matchMedia('(pointer: coarse)').matches) return void navigator.share(data).catch(() => {})
   await navigator.clipboard.writeText(data.url).catch(() => {})
   copied.value = true
@@ -60,77 +60,77 @@ function plan() {
 
 <template>
   <header>
-    <a class="logo" href="./" aria-label="Окно, в начало"><img :src="icon" alt="" width="40" height="40" />Окно</a>
+    <a class="logo" href="./" aria-label="Вікно, на початок"><img :src="icon" alt="" width="40" height="40" />Вікно</a>
     <PlaceSearch />
     <!-- The roller blind goes down for the night. -->
-    <button type="button" class="blind" role="switch" aria-label="Тёмная тема" title="Тёмная тема" :aria-checked="dark" @click="toggleTheme">
+    <button type="button" class="blind" role="switch" aria-label="Темна тема" title="Темна тема" :aria-checked="dark" @click="toggleTheme">
       <svg viewBox="0 0 40 44" aria-hidden="true"><rect class="day" x="5" y="5" width="30" height="34" /><circle class="sun" cx="20" cy="23" r="6" /><g class="cloth"><rect x="5" y="-29" width="30" height="34" /><circle cx="20" cy="7" r="2" /></g><path d="M3 5h34M5 5v34h30V5" /></svg>
     </button>
   </header>
 
   <main>
-    <nav aria-label="Занятие">
+    <nav aria-label="Заняття">
       <button v-for="a in activities" :key="a.id" type="button" :aria-pressed="a.id === wanted" @click="want(a.id)">{{ a.name }}</button>
     </nav>
 
     <section class="answer" aria-live="polite">
       <template v-if="main && snapshot">
-        <p class="lead">Лучшее время для {{ current.goal }}</p>
+        <p class="lead">Найкращий час для {{ current.goal }}</p>
         <h1 :key="`${wanted}${main.from}`" data-testid="answer"><span>{{ when(main.from) }},</span> <span>{{ span(snapshot.hours, main.from, main.to) }}</span></h1>
-        <p class="score"><b>{{ Math.round(main.score) }}</b> из 100, {{ word(main.score) }}</p>
+        <p class="score"><b>{{ Math.round(main.score) }}</b> зі 100, {{ word(main.score) }}</p>
         <div class="do">
-          <button type="button" class="primary" @click="plan">В календарь</button>
-          <button type="button" class="second" @click="share">{{ copied ? 'Ссылка скопирована' : 'Поделиться' }}</button>
-          <button type="button" class="second" :aria-pressed="isSaved" @click="toggleSaved">{{ isSaved ? 'Город сохранён' : 'Сохранить город' }}</button>
+          <button type="button" class="primary" @click="plan">У календар</button>
+          <button type="button" class="second" @click="share">{{ copied ? 'Посилання скопійовано' : 'Поділитися' }}</button>
+          <button type="button" class="second" :aria-pressed="isSaved" @click="toggleSaved">{{ isSaved ? 'Місто збережено' : 'Зберегти місто' }}</button>
         </div>
-        <p v-if="best.length > 1" class="other">Ещё можно:
+        <p v-if="best.length > 1" class="other">Ще можна:
           <button v-for="b in best.slice(1)" :key="b.from" type="button" @click="chosen = b.from">{{ when(b.from) }}, {{ span(snapshot.hours, b.from, b.to) }}</button>
         </p>
       </template>
-      <template v-else-if="senseless"><h1>Здесь не получится</h1><p class="lead">Рядом с этим местом нет моря, или о нём ничего не известно. Выберите другое занятие или город у воды.</p></template>
-      <template v-else-if="!waiting"><h1>На этой неделе не стоит</h1><p class="lead">Ни одного подходящего часа для {{ current.goal }}. Загляните через пару дней: прогноз меняется.</p></template>
-      <template v-else-if="silent"><h1>Прогнозы не отвечают</h1><p class="lead">Похоже, нет связи. Проверьте интернет, и окно заработает само.</p><div class="do"><button type="button" class="primary" @click="snapshot ? go(snapshot.place) : begin()">Спросить ещё раз</button></div></template>
-      <template v-else><h1 class="wait">Смотрим в окно…</h1><p class="lead">Спрашиваем погоду, воздух, море и небо сразу у двенадцати источников.</p></template>
+      <template v-else-if="senseless"><h1>Тут не вийде</h1><p class="lead">Поруч із цим місцем немає моря, або про нього нічого не відомо. Виберіть інше заняття або місто біля води.</p></template>
+      <template v-else-if="!waiting"><h1>Цього тижня не варто</h1><p class="lead">Жодної вдалої години для {{ current.goal }}. Зазирніть за кілька днів: прогноз змінюється.</p></template>
+      <template v-else-if="silent"><h1>Прогнози не відповідають</h1><p class="lead">Схоже, немає зв’язку. Перевірте інтернет, і вікно запрацює саме.</p><div class="do"><button type="button" class="primary" @click="snapshot ? go(snapshot.place) : begin()">Запитати ще раз</button></div></template>
+      <template v-else><h1 class="wait">Дивимося у вікно…</h1><p class="lead">Питаємо про погоду, повітря, море й небо одразу дванадцять джерел.</p></template>
     </section>
 
     <WindowView class="view" />
 
-    <section class="card now" aria-label="Выбранный час">
+    <section class="card now" aria-label="Вибрана година">
       <h2 v-if="snapshot">{{ when(hour) }}, {{ clock(snapshot.hours.at[hour]!, offset) }}</h2>
       <h2 v-else>…</h2>
       <p class="mark"><b>{{ score === null ? '—' : Math.round(score) }}</b><span class="bar"><i :style="{ transform: `scaleX(${(score ?? 0) / 100})` }"></i></span></p>
       <TransitionGroup tag="ul" name="why"><li v-for="r in why" :key="r.factor" :class="{ bad: r.loss > 0.5, so: r.loss > 0.12 && r.loss <= 0.5 }">{{ r.text }}</li></TransitionGroup>
-      <p class="quiet small">{{ holiday ? `Праздник: ${holiday.text}. ` : '' }}{{ snapshot?.forecast ? trust : '' }}<template v-if="snapshot?.forecast === 'spare'">. Главный прогноз молчит, это запасной из Норвегии</template></p>
+      <p class="quiet small">{{ holiday ? `Свято: ${holiday.text}. ` : '' }}{{ snapshot?.forecast ? trust : '' }}<template v-if="snapshot?.forecast === 'spare'">. Головний прогноз мовчить, це запасний із Норвегії</template></p>
     </section>
 
     <section class="card wide">
-      <div class="head"><h2>Вся неделя по часам</h2><p class="quiet small legend">хуже <i></i> лучше</p></div>
+      <div class="head"><h2>Увесь тиждень за годинами</h2><p class="quiet small legend">гірше <i></i> краще</p></div>
       <WeekGrid />
-      <p class="quiet small">Ведите пальцем или мышью: за окном сменятся солнце, облака и дождь.</p>
+      <p class="quiet small">Ведіть пальцем або мишею: за вікном зміняться сонце, хмари й дощ.</p>
     </section>
 
     <section v-if="saved.length" class="card">
-      <h2>Где лучше</h2>
+      <h2>Де краще</h2>
       <ol class="ranks">
         <li v-for="r in ranks" :key="r.place.name + r.place.lat"><button type="button" @click="go(r.place)"><b>{{ r.place.name }}</b><span>{{ dayName(r.best.from, r.offset, clockNow) }}, {{ clock(r.best.from, r.offset) }}</span><strong>{{ Math.round(r.best.score) }}</strong></button></li>
       </ol>
-      <p v-if="!ranks.length" class="quiet">Подходящего времени в сохранённых городах нет.</p>
+      <p v-if="!ranks.length" class="quiet">У збережених містах вдалого часу немає.</p>
     </section>
 
     <section v-if="passes.length" class="card">
-      <h2>Космическая станция над головой</h2>
+      <h2>Космічна станція над головою</h2>
       <ul class="lines">
-        <li v-for="p in passes" :key="p.from"><b>{{ dayName(p.from, offset, clockNow) }}, {{ clock(p.from, offset) }}</b> на {{ Math.max(1, Math.round((p.to - p.from) / 60)) }} мин, {{ side(p.azimuth) }}, высота {{ Math.round(p.top) }}°<span v-if="p.cloud !== null && p.cloud > 60" class="quiet">. Скорее всего, закроют облака</span></li>
+        <li v-for="p in passes" :key="p.from"><b>{{ dayName(p.from, offset, clockNow) }}, {{ clock(p.from, offset) }}</b> на {{ Math.max(1, Math.round((p.to - p.from) / 60)) }} хв, {{ side(p.azimuth) }}, висота {{ Math.round(p.top) }}°<span v-if="p.cloud !== null && p.cloud > 60" class="quiet">. Найімовірніше, закриють хмари</span></li>
       </ul>
     </section>
 
     <section v-if="notes.length" class="card">
-      <h2>Что рядом</h2>
+      <h2>Що поруч</h2>
       <ul class="lines"><li v-for="n in notes" :key="n.text">{{ n.text }}</li></ul>
     </section>
 
     <section v-if="snapshot?.sights.length" class="wide sights" aria-labelledby="sights">
-      <h2 id="sights">Что посмотреть: {{ snapshot.place.name }}</h2>
+      <h2 id="sights">Що подивитися: {{ snapshot.place.name }}</h2>
       <ul><li v-for="s in snapshot.sights" :key="s.url"><a :href="s.url" target="_blank" rel="noopener noreferrer"><img :src="s.image" :alt="''" loading="lazy" decoding="async" width="330" height="220" /><b>{{ s.title }}</b><span>{{ s.about }}</span></a></li></ul>
     </section>
 
@@ -138,8 +138,8 @@ function plan() {
   </main>
 
   <footer>
-    <p>Погода: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) и <a href="https://api.met.no/">MET Norway</a>. Снимки и описания: <a href="https://ru.wikipedia.org/">Википедия</a>. Сайт ничего о вас не собирает. Источникам уходят только координаты места, округлённые до километра.</p>
-    <a href="https://github.com/Sp1ker2/okno">Как это сделано</a>
+    <p>Погода: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) та <a href="https://api.met.no/">MET Norway</a>. Світлини й описи: <a href="https://uk.wikipedia.org/">Вікіпедія</a>. Сайт нічого про вас не збирає. Джерела отримують лише координати місця, округлені до кілометра.</p>
+    <a href="https://github.com/Sp1ker2/okno">Як це зроблено</a>
   </footer>
 </template>
 

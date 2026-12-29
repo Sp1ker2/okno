@@ -35,7 +35,7 @@ const locating = ref(false)
 function here() {
   locating.value = true
   navigator.geolocation.getCurrentPosition(
-    ({ coords }) => { locating.value = false; go({ name: 'Рядом со мной', region: '', country: '', zone: Intl.DateTimeFormat().resolvedOptions().timeZone, lat: Math.round(coords.latitude * 100) / 100, lon: Math.round(coords.longitude * 100) / 100 }) },
+    ({ coords }) => { locating.value = false; go({ name: 'Поруч зі мною', region: '', country: '', zone: Intl.DateTimeFormat().resolvedOptions().timeZone, lat: Math.round(coords.latitude * 100) / 100, lon: Math.round(coords.longitude * 100) / 100 }) },
     () => (locating.value = false), { timeout: 10_000, maximumAge: 600_000 },
   )
 }
@@ -43,13 +43,13 @@ function here() {
 
 <template>
   <form role="search" @submit.prevent="pick(list?.[at])">
-    <input v-model="text" type="search" role="combobox" aria-label="Город" :aria-expanded="open && !!list" aria-controls="found" :aria-activedescendant="open && list?.length ? `found-${at}` : undefined" autocomplete="off" spellcheck="false" maxlength="60"
-      :placeholder="place?.name ?? 'Город'" @focus="open = true" @blur="open = false"
+    <input v-model="text" type="search" role="combobox" aria-label="Місто" :aria-expanded="open && !!list" aria-controls="found" :aria-activedescendant="open && list?.length ? `found-${at}` : undefined" autocomplete="off" spellcheck="false" maxlength="60"
+      :placeholder="place?.name ?? 'Місто'" @focus="open = true" @blur="open = false"
       @keydown.down.prevent="at = Math.min((list?.length ?? 1) - 1, at + 1)" @keydown.up.prevent="at = Math.max(0, at - 1)" @keydown.esc="text = ''" />
-    <button type="button" class="here" aria-label="Там, где я сейчас" title="Там, где я сейчас" :class="{ locating }" @click="here"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>
-    <ul v-if="open && list" id="found" role="listbox" aria-label="Нашлись">
+    <button type="button" class="here" aria-label="Там, де я зараз" title="Там, де я зараз" :class="{ locating }" @click="here"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>
+    <ul v-if="open && list" id="found" role="listbox" aria-label="Знайдені місця">
       <li v-for="(p, i) in list" :id="`found-${i}`" :key="i" role="option" :aria-selected="i === at" @pointerdown.prevent="pick(p)" @pointermove="at = i"><b>{{ p.name }}</b> <span>{{ [p.region, p.country].filter(Boolean).join(', ') }}</span></li>
-      <li v-if="!list.length" class="nothing">{{ failed ? 'Поиск городов сейчас не отвечает' : 'Такого места не нашлось' }}</li>
+      <li v-if="!list.length" class="nothing">{{ failed ? 'Пошук міст зараз не відповідає' : 'Такого місця не знайшлося. Спробуйте латиницею' }}</li>
     </ul>
   </form>
 </template>

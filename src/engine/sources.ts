@@ -3,18 +3,18 @@ import type { Factor, Hours, Note, Place, Series, Sight, Weather } from './types
 
 /** Everything the site asks. All of it is free and needs no key. */
 export const sources = {
-  forecast: { name: 'Open-Meteo', gives: 'погода на неделю', host: 'api.open-meteo.com', ttl: 1200, keep: 2 * 86400, timeout: 6000 },
-  spare: { name: 'MET Norway', gives: 'запасной прогноз', host: 'api.met.no', ttl: 1800, keep: 2 * 86400, timeout: 6000 },
-  models: { name: 'ECMWF, GFS, ICON', gives: 'согласие трёх моделей', host: 'api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 7000 },
-  air: { name: 'CAMS', gives: 'воздух и пыльца', host: 'air-quality-api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 6000 },
-  sea: { name: 'Open-Meteo Marine', gives: 'волны и вода', host: 'marine-api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 6000 },
-  magnet: { name: 'NOAA SWPC', gives: 'магнитные бури', host: 'services.swpc.noaa.gov', ttl: 3600, keep: 86400, timeout: 6000 },
-  station: { name: 'CelesTrak', gives: 'орбита МКС', host: 'celestrak.org', ttl: 7200, keep: 3 * 86400, timeout: 7000 },
-  quakes: { name: 'USGS', gives: 'землетрясения', host: 'earthquake.usgs.gov', ttl: 1800, keep: 86400, timeout: 7000 },
-  events: { name: 'NASA EONET', gives: 'пожары и штормы', host: 'eonet.gsfc.nasa.gov', ttl: 7200, keep: 2 * 86400, timeout: 9000 },
-  holidays: { name: 'Nager.Date', gives: 'праздники', host: 'date.nager.at', ttl: 86400, keep: 30 * 86400, timeout: 6000 },
-  bikes: { name: 'CityBikes', gives: 'прокат велосипедов', host: 'api.citybik.es', ttl: 7 * 86400, keep: 30 * 86400, timeout: 8000 },
-  sights: { name: 'Википедия', gives: 'места рядом', host: 'ru.wikipedia.org', ttl: 86400, keep: 30 * 86400, timeout: 6000 },
+  forecast: { name: 'Open-Meteo', gives: 'погода на тиждень', host: 'api.open-meteo.com', ttl: 1200, keep: 2 * 86400, timeout: 6000 },
+  spare: { name: 'MET Norway', gives: 'запасний прогноз', host: 'api.met.no', ttl: 1800, keep: 2 * 86400, timeout: 6000 },
+  models: { name: 'ECMWF, GFS, ICON', gives: 'згода трьох моделей', host: 'api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 7000 },
+  air: { name: 'CAMS', gives: 'повітря й пилок', host: 'air-quality-api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 6000 },
+  sea: { name: 'Open-Meteo Marine', gives: 'хвилі й вода', host: 'marine-api.open-meteo.com', ttl: 3600, keep: 86400, timeout: 6000 },
+  magnet: { name: 'NOAA SWPC', gives: 'магнітні бурі', host: 'services.swpc.noaa.gov', ttl: 3600, keep: 86400, timeout: 6000 },
+  station: { name: 'CelesTrak', gives: 'орбіта МКС', host: 'celestrak.org', ttl: 7200, keep: 3 * 86400, timeout: 7000 },
+  quakes: { name: 'USGS', gives: 'землетруси', host: 'earthquake.usgs.gov', ttl: 1800, keep: 86400, timeout: 7000 },
+  events: { name: 'NASA EONET', gives: 'пожежі та шторми', host: 'eonet.gsfc.nasa.gov', ttl: 7200, keep: 2 * 86400, timeout: 9000 },
+  holidays: { name: 'Nager.Date', gives: 'свята', host: 'date.nager.at', ttl: 86400, keep: 30 * 86400, timeout: 6000 },
+  bikes: { name: 'CityBikes', gives: 'прокат велосипедів', host: 'api.citybik.es', ttl: 7 * 86400, keep: 30 * 86400, timeout: 8000 },
+  sights: { name: 'Вікіпедія', gives: 'місця поруч', host: 'uk.wikipedia.org', ttl: 86400, keep: 30 * 86400, timeout: 6000 },
 } satisfies Record<string, Limits & { name: string; gives: string; host: string }>
 export type Source = keyof typeof sources
 export const sourceIds = Object.keys(sources) as Source[]
@@ -176,17 +176,17 @@ export function distance(lat1: number, lon1: number, lat2: number, lon2: number)
   return 12742 * Math.asin(Math.sqrt(a))
 }
 
-const magnitude = new Intl.NumberFormat('ru', { maximumFractionDigits: 1 })
+const magnitude = new Intl.NumberFormat('uk', { maximumFractionDigits: 1 })
 
 export function readQuakes(data: unknown): Note[] {
   const list = (data as { features?: { properties: { mag: number; place: string; time: number } }[] } | null)?.features ?? []
   const q = list[0]?.properties
   if (!q) return []
-  const day = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long' }).format(q.time)
-  return [{ kind: 'quake', text: `${day} в пределах 400 км было землетрясение силой ${magnitude.format(q.mag)}` }]
+  const day = new Intl.DateTimeFormat('uk', { day: 'numeric', month: 'long' }).format(q.time)
+  return [{ kind: 'quake', text: `${day} у межах 400 км був землетрус силою ${magnitude.format(q.mag)}` }]
 }
 
-const eventNames: Record<string, string> = { wildfires: 'Пожар', severeStorms: 'Шторм', volcanoes: 'Извержение вулкана', floods: 'Наводнение', dustHaze: 'Пыльная буря' }
+const eventNames: Record<string, string> = { wildfires: 'Пожежа', severeStorms: 'Шторм', volcanoes: 'Виверження вулкана', floods: 'Повінь', dustHaze: 'Пилова буря' }
 export function readEvents(data: unknown, p: Place): Note[] {
   type Event = { categories: { id: string }[]; geometry: { type: string; coordinates: number[] }[] }
   const near = ((data as { events?: Event[] } | null)?.events ?? []).flatMap((e) => {
@@ -197,7 +197,7 @@ export function readEvents(data: unknown, p: Place): Note[] {
     return far < 300 ? [{ name, far }] : []
   }).sort((a, b) => a.far - b.far)
   const e = near[0]
-  return e ? [{ kind: 'fire', text: `${e.name} в ${Math.round(e.far)} км отсюда, по данным спутников` }] : []
+  return e ? [{ kind: 'fire', text: `${e.name} за ${Math.round(e.far)} км звідси, за даними супутників` }] : []
 }
 
 export function readHolidays(data: unknown, hours: Hours): Note[] {
@@ -214,22 +214,22 @@ export function readBikes(data: unknown, p: Place): Note[] {
   const near = ((data as { networks?: Network[] } | null)?.networks ?? [])
     .map((n) => ({ name: n.name, far: distance(p.lat, p.lon, n.location.latitude, n.location.longitude) }))
     .filter((n) => n.far < 15).sort((a, b) => a.far - b.far)[0]
-  return near ? [{ kind: 'bikes', text: `Велосипед можно взять напрокат: ${near.name}` }] : []
+  return near ? [{ kind: 'bikes', text: `Велосипед можна взяти напрокат: ${near.name}` }] : []
 }
 
 export function readSights(data: unknown): Sight[] {
   type Page = { pageid: number; title: string; description?: string; thumbnail?: { source: string }; coordinates?: { dist: number }[] }
   return Object.values((data as { query?: { pages?: Record<string, Page> } } | null)?.query?.pages ?? {})
     .filter((x) => x.thumbnail?.source.startsWith('https://'))
-    .map((x) => ({ title: x.title, about: x.description ?? '', image: x.thumbnail!.source, url: `https://ru.wikipedia.org/?curid=${x.pageid}`, far: x.coordinates?.[0]?.dist ?? 0 }))
+    .map((x) => ({ title: x.title, about: x.description ?? '', image: x.thumbnail!.source, url: `https://uk.wikipedia.org/?curid=${x.pageid}`, far: x.coordinates?.[0]?.dist ?? 0 }))
     .sort((a, b) => a.far - b.far).slice(0, 6)
 }
 
 export function readPlaces(data: unknown): Place[] {
   type Row = { name: string; admin1?: string; country?: string; country_code?: string; latitude: number; longitude: number; timezone?: string }
   return ((data as { results?: Row[] } | null)?.results ?? []).map((r) => ({
-    name: r.name, region: r.admin1 && r.admin1 !== r.name ? r.admin1 : '', country: r.country ?? '', code: r.country_code, zone: r.timezone, lat: r.latitude, lon: r.longitude,
+    name: r.name, region: r.admin1 && r.admin1 !== r.name ? r.admin1.replace(' Область', ' область') : '', country: r.country ?? '', code: r.country_code, zone: r.timezone, lat: r.latitude, lon: r.longitude,
   }))
 }
-export const searchPlaces = (text: string) => `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(text)}&count=6&language=ru`
+export const searchPlaces = (text: string) => `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(text)}&count=6&language=uk`
 export const factorOf = (w: Weather, f: Factor, i: number): number | null => w[f]?.[i] ?? null

@@ -22,7 +22,7 @@ const text = computed(() => {
   if (!s) return ''
   const score = s.scores[hour.value]
   const t = s.hours.at[hour.value]!
-  return `${dayName(t, s.hours.offset, clockNow.value)}, ${clock(t, s.hours.offset)}: ${score == null ? 'нет данных' : `${Math.round(score)} из 100, ${word(score)}`}`
+  return `${dayName(t, s.hours.offset, clockNow.value)}, ${clock(t, s.hours.offset)}: ${score == null ? 'немає даних' : `${Math.round(score)} зі 100, ${word(score)}`}`
 })
 const set = (i: number) => (chosen.value = Math.max(today.value, Math.min(167, i)))
 
@@ -47,7 +47,7 @@ function key(e: KeyboardEvent) {
 <template>
   <div class="week">
     <ol class="days" aria-hidden="true"><li v-for="d in days" :key="d">{{ d }}</li></ol>
-    <div ref="grid" class="grid" role="slider" tabindex="0" aria-label="Час недели" :aria-valuemin="today" aria-valuemax="167" :aria-valuenow="hour" :aria-valuetext="text" @pointerdown="point" @pointermove="point" @keydown="key">
+    <div ref="grid" class="grid" role="slider" tabindex="0" aria-label="Година тижня" :aria-valuemin="today" aria-valuemax="167" :aria-valuenow="hour" :aria-valuetext="text" @pointerdown="point" @pointermove="point" @keydown="key">
       <i v-for="(s, i) in snapshot?.scores ?? []" :key="i" :class="[best.get(i), { past: i < today, on: i === hour, none: s === null }]" :style="{ '--s': `${Math.round(s ?? 0)}%`, '--n': (i % 24) + Math.floor(i / 24) * 2 }"></i>
     </div>
     <ol class="hours" aria-hidden="true"><li v-for="h in [0, 6, 12, 18]" :key="h">{{ h }}:00</li></ol>

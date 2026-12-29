@@ -6,12 +6,12 @@ import { breakSource, off, quick, snapshot, traces } from '../state'
 import { number } from '../words'
 
 /** Shows how twelve services are asked, and lets one break them. */
-const states: Record<State, string> = { waiting: 'спрашиваем', fresh: 'ответил', cached: 'из памяти', stale: 'прежний ответ', failed: 'не ответил', off: 'выключен' }
+const states: Record<State, string> = { waiting: 'питаємо', fresh: 'відповів', cached: 'із пам’яті', stale: 'попередня відповідь', failed: 'не відповів', off: 'вимкнено' }
 const rows = computed(() => sourceIds.map((id) => ({ id, ...sources[id], trace: traces.get(id), off: off.has(id) })))
 const longest = computed(() => Math.max(800, ...[...traces.values()].map((t) => t.start + t.ms)))
 const useful = computed(() => rows.value.filter((r) => r.trace && ['fresh', 'cached', 'stale'].includes(r.trace.state)).length)
 const weight = computed(() => rows.value.reduce((n, r) => n + (r.trace?.state === 'fresh' ? r.trace.bytes : 0), 0))
-const comment = (id: string, state?: State) => (!state ? (id === 'spare' ? 'в запасе' : 'не нужен здесь') : states[state])
+const comment = (id: string, state?: State) => (!state ? (id === 'spare' ? 'у запасі' : 'тут не потрібен') : states[state])
 
 const fps = ref(0)
 let frame = 0
@@ -33,21 +33,21 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 
 <template>
   <section class="card board" aria-labelledby="board">
-    <h2 id="board">Двенадцать источников, один ответ</h2>
-    <p class="quiet">Все спрашиваются сразу, и никто никого не ждёт. Выключите любой и посмотрите: сайт продолжит работать.</p>
+    <h2 id="board">Дванадцять джерел, одна відповідь</h2>
+    <p class="quiet">Усіх питаємо одразу, і ніхто ні на кого не чекає. Вимкніть будь-яке й подивіться: сайт працюватиме далі.</p>
     <dl class="numbers">
-      <div><dt>Полезных ответов</dt><dd data-testid="useful">{{ useful }} из {{ rows.length }}</dd></div>
-      <div><dt>До первого прогноза</dt><dd>{{ quick ? `${number(quick)} мс` : '…' }}</dd></div>
-      <div><dt>Расчёт недели</dt><dd>{{ snapshot ? `${number(snapshot.took, 1)} мс` : '…' }}</dd></div>
-      <div><dt>Скачано сейчас</dt><dd>{{ number(weight / 1024) }} КБ</dd></div>
-      <div><dt>Кадров в секунду</dt><dd>{{ fps || '…' }}</dd></div>
+      <div><dt>Корисних відповідей</dt><dd data-testid="useful">{{ useful }} із {{ rows.length }}</dd></div>
+      <div><dt>До першого прогнозу</dt><dd>{{ quick ? `${number(quick)} мс` : '…' }}</dd></div>
+      <div><dt>Розрахунок тижня</dt><dd>{{ snapshot ? `${number(snapshot.took, 1)} мс` : '…' }}</dd></div>
+      <div><dt>Завантажено зараз</dt><dd>{{ number(weight / 1024) }} КБ</dd></div>
+      <div><dt>Кадрів за секунду</dt><dd>{{ fps || '…' }}</dd></div>
     </dl>
     <ul>
       <li v-for="r in rows" :key="r.id" :class="[r.trace?.state, { off: r.off }]">
         <button type="button" role="switch" :aria-checked="!r.off" :aria-label="`${r.name}: ${r.gives}`" @click="breakSource(r.id)"><i></i></button>
         <p class="who"><b>{{ r.name }}</b> <span class="quiet">{{ r.gives }}</span></p>
         <div class="track" aria-hidden="true"><i v-if="r.trace" :style="{ left: `${(r.trace.start / longest) * 100}%`, width: `${Math.max(0.6, (r.trace.ms / longest) * 100)}%` }"></i></div>
-        <p class="state">{{ comment(r.id, r.trace?.state) }}<template v-if="r.trace?.state === 'fresh'">, {{ number(r.trace.ms) }} мс</template><template v-if="r.trace && r.trace.tries > 1 && r.trace.state === 'fresh'">, с {{ r.trace.tries }}-го раза</template></p>
+        <p class="state">{{ comment(r.id, r.trace?.state) }}<template v-if="r.trace?.state === 'fresh'">, {{ number(r.trace.ms) }} мс</template><template v-if="r.trace && r.trace.tries > 1 && r.trace.state === 'fresh'">, з {{ r.trace.tries }}-го разу</template></p>
       </li>
     </ul>
   </section>

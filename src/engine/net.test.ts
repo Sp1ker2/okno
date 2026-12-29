@@ -62,7 +62,7 @@ test('a service that is down is left alone, then tried again', async () => {
   const net = make(() => (down ? new Response('', { status: 500 }) : ok('up')))
   await expect(net.get('a', 'u', limits)).rejects.toThrow()
   asked = 0
-  await expect(net.get('a', 'u2', limits)).rejects.toThrow('отдыхает')
+  await expect(net.get('a', 'u2', limits)).rejects.toThrow('відпочиває')
   expect(asked).toBe(0)
   down = false
   clock += 61_000
@@ -82,12 +82,12 @@ test('when everything fails, yesterday is better than nothing', async () => {
 
 test('a silent service is cut off', async () => {
   const net = make(() => new Promise<Response>(() => {}))
-  await expect(net.get('a', 'u', { ...limits, timeout: 20 })).rejects.toThrow('не ответил')
+  await expect(net.get('a', 'u', { ...limits, timeout: 20 })).rejects.toThrow('не відповів')
 })
 
 test('a service switched off by hand is not asked', async () => {
   const net = make(() => ok(1))
   net.off.add('a')
-  await expect(net.get('a', 'u', limits)).rejects.toThrow('выключен')
+  await expect(net.get('a', 'u', limits)).rejects.toThrow('вимкнено')
   expect(asked).toBe(0)
 })

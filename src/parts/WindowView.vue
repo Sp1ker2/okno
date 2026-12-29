@@ -75,7 +75,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(frame); stop() })
         <g class="leaves"><path d="M35 64Q30 30 8 22q0 30 27 42z" /><path d="M35 64q-2-40 6-60 14 26-6 60z" /><path d="M35 64q6-28 28-34 0 28-28 34z" /></g><path class="pot" d="M16 62h38l-5 36H21z" />
       </svg>
     </div>
-    <figcaption class="sr">Вид из окна: {{ open ? 'окно открыто, самое время выйти' : 'окно закрыто' }}</figcaption>
+    <figcaption class="sr">Вид із вікна: {{ open ? 'вікно відчинене, саме час вийти' : 'вікно зачинене' }}</figcaption>
   </figure>
 </template>
 
