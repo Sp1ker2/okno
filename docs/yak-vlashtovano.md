@@ -21,6 +21,25 @@
 
 Усе це й розрахунок тижня працюють в окремому потоці (Web Worker), тому сторінка не завмирає.
 
+## Які API він питає
+
+Власного API у «Вікна» немає, бо немає сервера. Воно показує, як працювати з чужими. Усі відповідають браузеру напряму, без ключа. Точні запити зібрано в [одному файлі](../src/engine/sources.ts), координати в них округлено до кілометра.
+
+| Сервіс | Що дає | Опис |
+|---|---|---|
+| `api.open-meteo.com` | погода на тиждень, згода моделей ECMWF, GFS та ICON | [документація](https://open-meteo.com/en/docs) |
+| `api.met.no` | запасний прогноз | [документація](https://api.met.no/weatherapi/locationforecast/2.0/documentation) |
+| `air-quality-api.open-meteo.com` | повітря й пилок | [документація](https://open-meteo.com/en/docs/air-quality-api) |
+| `marine-api.open-meteo.com` | хвилі й температура води | [документація](https://open-meteo.com/en/docs/marine-weather-api) |
+| `geocoding-api.open-meteo.com` | пошук міст | [документація](https://open-meteo.com/en/docs/geocoding-api) |
+| `services.swpc.noaa.gov` | магнітні бурі | [документація](https://www.swpc.noaa.gov/products-and-data) |
+| `celestrak.org` | орбіта МКС | [документація](https://celestrak.org/NORAD/documentation/gp-data-formats.php) |
+| `earthquake.usgs.gov` | землетруси | [документація](https://earthquake.usgs.gov/fdsnws/event/1/) |
+| `eonet.gsfc.nasa.gov` | пожежі та шторми | [документація](https://eonet.gsfc.nasa.gov/docs/v3) |
+| `date.nager.at` | свята | [документація](https://date.nager.at/Api) |
+| `api.citybik.es` | прокат велосипедів | [документація](https://docs.citybik.es/api/) |
+| `uk.wikipedia.org` | місця поруч | [документація](https://www.mediawiki.org/wiki/API:Geosearch) |
+
 ## Як рахується оцінка
 
 Кожне заняття має [свої правила](../src/engine/activities.ts): що добре, що терпимо, де межа. Оцінки множаться, а не додаються: тепло не компенсує грозу. Зі 168 годин вибираються найкращі відрізки потрібної довжини. Якщо чогось джерела не повідомили, сайт каже про це чесно, а не вигадує.

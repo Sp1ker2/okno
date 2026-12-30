@@ -42,6 +42,8 @@ Vue 3, TypeScript, Vite, Web Worker, Canvas. Власного сервера н�
 - Місто за вікном намальоване і скрізь однакове.
 - Міста шукаються українською, але деякі закордонні відомі лише латиницею: наприклад, Lisbon.
 
+Які API питає сайт і де їхні описи: [таблиця](docs/yak-vlashtovano.md#які-api-він-питає).
+
 Докладніше: [як влаштовано Вікно](docs/yak-vlashtovano.md) і [безпека](SECURITY.md).
 
 Погода: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), [MET Norway](https://api.met.no/). Фотографії та описи: Вікіпедія.
