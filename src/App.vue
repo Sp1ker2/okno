@@ -73,7 +73,7 @@ function plan() {
       <button v-for="a in activities" :key="a.id" type="button" :aria-pressed="a.id === wanted" @click="want(a.id)">{{ a.name }}</button>
     </nav>
 
-    <section class="answer" aria-live="polite">
+    <section class="answer" :class="{ full: main || (waiting && !senseless && !silent) }" aria-live="polite">
       <template v-if="main && snapshot">
         <p class="lead">Найкращий час для {{ current.goal }}</p>
         <h1 :key="`${wanted}${main.from}`" data-testid="answer"><span>{{ when(main.from) }},</span> <span>{{ span(snapshot.hours, main.from, main.to) }}</span></h1>
@@ -164,6 +164,7 @@ nav [aria-pressed='true'] { background: var(--ink); color: var(--wall); }
 
 .view { grid-column: 1 / 8; grid-row: 2 / span 2; align-self: start; }
 .answer { grid-column: 8 / -1; align-self: center; display: grid; gap: 14px; justify-items: start; }
+.full { min-height: 352px; align-content: center; } /* the answer takes the place of the question, the window under it stays */
 .now { grid-column: 8 / -1; align-self: end; display: grid; gap: 12px; }
 .lead { font-size: 19px; }
 h1 { font-size: clamp(25px, 3.1vw, 48px); font-weight: 700; letter-spacing: -.02em; }
